@@ -1,6 +1,8 @@
 
 프로젝트 구현 시, 설계한 ERD입니다.
 
+---
+
 ## ERD 다이어그램
 ![mermaid-diagram-2026-05-18-110656](uploads/cac02e72e8e818a7992ab60b2e7b556a/mermaid-diagram-2026-05-18-110656.png){width=582 height=600}
 
