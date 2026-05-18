@@ -1,4 +1,9 @@
-## 1. Auth (`/api/v1/auth`)
+# API 명세서
+BATANG 개발 시, 구현한 API 명세입니다.
+
+---
+
+## Auth (`/api/v1/auth`)
 
 회원가입과 로그인 토큰 발급/회전을 담당하는 인증 핵심 영역. 비로그인 흐름이 대부분이고, `/me` 와 `/logout`, 회원 탈퇴만 로그인 사용자가 호출한다.
 
@@ -15,7 +20,7 @@
 
 ---
 
-## 2. Test Seed (`/api/v1/test/users`) — 개발 전용
+## Test Seed (`/api/v1/test/users`) — 개발 전용
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -23,7 +28,7 @@
 
 ---
 
-## 3. Project (`/api/v1/projects`)
+## Project (`/api/v1/projects`)
 
 프로젝트 라이프사이클 (생성 / 수정 / 검색 / 삭제 / 멤버 관리) 의 hub. 거의 모든 작업이 여기서 시작되며, 일부 액션은 owner 권한이 강제된다.
 
@@ -42,7 +47,7 @@
 
 ---
 
-## 4. User Search (`/api/v1/users`)
+## User Search (`/api/v1/users`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -50,7 +55,7 @@
 
 ---
 
-## 5. Workspace (`/api/v1/projects/{projectId}/workspace`)
+## Workspace (`/api/v1/projects/{projectId}/workspace`)
 
 워크스페이스에서 발생하는 상태 영속/회복/AI 콜백을 처리. 실시간 collab 이벤트는 STOMP 채널 (섹션 15) 로 분리.
 
@@ -63,7 +68,7 @@
 
 ---
 
-## 6. IFC Export (`/api/v1/projects/{projectId}/ifc`)
+## IFC Export (`/api/v1/projects/{projectId}/ifc`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -71,7 +76,7 @@
 
 ---
 
-## 7. Floor Plan (`/api/v1/projects`)
+## Floor Plan (`/api/v1/projects`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -79,7 +84,7 @@
 
 ---
 
-## 8. IFC Edit (`/api/v1/projects`)
+## IFC Edit (`/api/v1/projects`)
 
 자연어 채팅 / 직접 페이로드 / 2D LLM / 3D LLM 네 가지 모드로 IFC 편집 잡을 발행. 동일 프로젝트에서 동시 active 편집 잡은 1개만 허용 (`uq_jobs_project_active_ifc_edit` Unique 로 강제, 충돌 시 409).
 
@@ -92,7 +97,7 @@
 
 ---
 
-## 9. Render (`/api/v1/projects`)
+## Render (`/api/v1/projects`)
 
 Stable Diffusion + ControlNet soft_lock 파이프라인에 H-3 Real-ESRGAN 업스케일까지 묶은 production 렌더 경로. 워커 default 가 `run_ifc2img_soft_lock_photo_pipeline` 으로 승격됨.
 
@@ -104,7 +109,7 @@ Stable Diffusion + ControlNet soft_lock 파이프라인에 H-3 Real-ESRGAN 업�
 
 ---
 
-## 10. Job (`/api/v1/jobs`)
+## Job (`/api/v1/jobs`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -112,7 +117,7 @@ Stable Diffusion + ControlNet soft_lock 파이프라인에 H-3 Real-ESRGAN 업�
 
 ---
 
-## 11. Pin (`/api/v1/projects/{projectId}/pins`)
+## Pin (`/api/v1/projects/{projectId}/pins`)
 
 IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을 묶어 저장하므로 클릭 시 원래 시점으로 카메라 복원 가능. 모든 사용 대상은 동일 프로젝트의 owner 또는 CLIENT 멤버.
 
@@ -127,7 +132,7 @@ IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을
 
 ---
 
-## 12. Pin Comment (`/api/v1/projects/{projectId}/pins/{pinId}/comments`)
+## Pin Comment (`/api/v1/projects/{projectId}/pins/{pinId}/comments`)
 
 핀 스레드의 댓글. 댓글이 추가될 때 부모 핀의 `comment_count` / `last_comment_at` 가 같이 갱신돼 핀 카드 표시 성능을 보장한다.
 
@@ -142,7 +147,7 @@ IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을
 
 ---
 
-## 13. Chat Log (`/api/v1/projects`)
+## Chat Log (`/api/v1/projects`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -150,7 +155,7 @@ IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을
 
 ---
 
-## 14. Notification (`/api/v1/notifications`)
+## Notification (`/api/v1/notifications`)
 
 | Method | Path | 사용 대상 | 설명 | Request | Response | Status / Auth |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -160,7 +165,7 @@ IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을
 
 ---
 
-## 15. WebSocket (STOMP) — `WorkspaceStompController`
+## WebSocket (STOMP) — `WorkspaceStompController`
 
 협업 실시간 채널. 클라이언트는 `/app/...` 로 publish, 서버가 `/topic/...` 또는 `/user/queue/...` 로 push. 사용 대상은 모두 같은 프로젝트의 owner 또는 CLIENT 멤버.
 
