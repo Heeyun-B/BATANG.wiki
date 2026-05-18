@@ -211,15 +211,3 @@ IFC 뷰어 위의 코멘트 핀. 카메라/월드 좌표 + IFC element 타겟을
 | `Exception` (unhandled) | 500 | `INTERNAL_SERVER_ERROR` |
 | `AsyncRequestNotUsableException` (SSE disconnect) | — | (no body) |
 
----
-
-## 비고
-
-- **"Project member"**: 해당 프로젝트의 owner 또는 CLIENT 멤버 모두 포괄. owner 전용 액션은 `Auth: ✓ (owner)` 로 별도 표기.
-- **페이지네이션**: 대부분 **1-base** (`projects`, `pins`, `comments`) 인데 **`chat-logs` 만 0-base** — FE 통합 시 주의.
-- **비동기 잡 패턴**: floorplan / ifc-edit / render 잡 등록 API 는 `(jobId, jobStepId, …)` 만 반환. 진행 상태는 `GET /api/v1/jobs/{jobId}` 폴링, SSE (`/api/v1/notifications/stream`), STOMP push 로 fan-out.
-- **실시간 채널 분리**: 동기 작업 결과는 `/user/queue/*` (사용자별), 협업 draft 는 `/topic/*` 또는 PubSub broadcast.
-- **Webhook (`⚠`)**: `/workspace/floor-plan/webhook` 만 인증 면제. 운영 환경에서는 시그니처 검증 / IP 화이트리스트 정책 필요.
-- **동시성 제약**: 한 프로젝트의 active IFC edit 잡은 1개로 강제 (`uq_jobs_project_active_ifc_edit`). 사용자가 연속 호출하면 두 번째는 409 `IFC_EDIT_JOB_CONFLICT`.
-- **DTO 필드명**: 위 표의 필드명은 컨트롤러·DTO 시그니처 기준. 실제 JSON 직렬화 이름이 다르면 `@JsonProperty` 적용 여부 확인.
-- **Query 표기**: `*` = required, `=N` = default 값.
