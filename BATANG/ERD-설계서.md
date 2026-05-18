@@ -330,3 +330,10 @@ Index: `idx_project_invitation_notifications_recipient_created_at`, `idx_project
 | `ProjectMemberRole` | `CLIENT` |
 | `PhaseStatus` | `BUBBLE_DRAFT`, `CONVERTING`, `IFC_EDIT` |
 | `PinStatus` | `OPEN`, `RESOLVED` |
+
+## 참고
+
+- **BaseEntity 미상속 테이블**: `revisions`, `revision_scene_states`, `jobs`, `job_steps`, `artifacts` — `updated_at` 없음, `created_at` 만 직접 컬럼.
+- **공유 물리 테이블**: `jobs` / `job_steps` / `artifacts` 는 FloorPlan, IfcEdit, Render 도메인 3종 + JobRecord(read-model) 가 같은 테이블을 매핑. 도메인 구분은 `job_type` 컬럼.
+- **논리 FK**: `revisions`, `revision_scene_states`, `jobs`, `job_steps`, `artifacts`, `project_invitation_notifications` 는 JPA `@ManyToOne` 대신 UUID 컬럼으로만 참조. DB 레벨 FK 제약은 마이그레이션 정책에 따름.
+- **읽음 추적 테이블**: `project_pin_read_states`, `pin_comment_read_states` 는 composite-PK (`@IdClass`) 구조.
