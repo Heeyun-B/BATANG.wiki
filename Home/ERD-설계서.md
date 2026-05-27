@@ -4,7 +4,7 @@
 ---
 
 ## ERD 다이어그램
-![mermaid-diagram-2026-05-18-110656](uploads/cac02e72e8e818a7992ab60b2e7b556a/mermaid-diagram-2026-05-18-110656.png){width=582 height=600}
+<img width="582" height="600" alt="ERD 다이어그램" src="https://github.com/user-attachments/assets/5dd65130-04a0-4c40-a38e-5d61021e75e8" />
 
 ## ERD 테이블
 
